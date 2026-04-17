@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>DentisDian</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background: #8ea7c8;
+            color: white;
+            height: 80vh;
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .menu-item {
+            margin: 15px 0;
+            cursor: pointer;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 20px;
+            background: #f4f6f9;
+             position: relative;
+        }
+
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+    padding: 8px;
+    width: 200px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px;
+    background: #1e3a5f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #1e3a5f;
+    color: white;
+}
+
+tr:hover {
+    background: #f2f2f2;
+}
+
+button {
+    margin: 2px;
+}
+
+.dashboard {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+#agenda {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.bloque-hora {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.bloque-hora strong {
+    color: #1e3a5f;
+}
+
+.bloque-hora {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-left: 6px solid #1e3a5f;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: 0.2s;
+}
+
+.bloque-hora:hover {
+    transform: scale(1.01);
+}
+
+.hora {
+    font-weight: bold;
+    color: #1e3a5f;
+    min-width: 120px;
+}
+
+.paciente {
+    flex: 1;
+    margin-left: 15px;
+    font-weight: 500;
+}
+
+.acciones button {
+    border: none;
+    border-radius: 5px;
+    padding: 6px 8px;
+    cursor: pointer;
+}
+
+/* Editar */
+.acciones button:first-child {
+    background: #2196f3;
+    color: white;
+}
+
+/* Eliminar */
+.acciones button:last-child {
+    background: #e53935;
+    color: white;
+}
+
+.estado {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+    margin-left: 10px;
+}
+
+/* Colores */
+.pendiente {
+    background: #ff9800;
+    color: white;
+    font-weight: bold;
+}
+
+.confirmada {
+    background: #4caf50;
+    color: white;
+    font-weight: bold;
+}
+
+.cancelada {
+    background: #f44336;
+    color: white;
+    font-weight: bold;
+}
+
+button {
+    margin: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.btn-filtro {
+    background: #2e3f63;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.btn-filtro.activo {
+    background: #00c853; /* verde */
+    transform: scale(1.05);
+}
+
+.card h3 {
+    font-size: 26px;          /* más grande */
+    color: #1e3a5f;           /* azul elegante */
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 30px;
+    color: white;
+    background: #1e3a5f;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* Fondo por estado */
+.bloque-hora.pendiente {
+    border-left: 6px solid #ff9800;
+    background: #fff3e0;
+}
+
+.bloque-hora.confirmada {
+    border-left: 6px solid #4caf50;
+    background: #e8f5e9;
+}
+
+.bloque-hora.cancelada {
+    border-left: 6px solid #f44336;
+    background: #ffebee;
+}
+
+.bloque-hora:hover {
+    transform: scale(1.01);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Texto dentro de tarjetas por estado */
+.bloque-hora.confirmada .paciente {
+    color: #1b5e20; /* verde oscuro */
+}
+
+.bloque-hora.pendiente .paciente {
+    color: #e65100; /* naranja oscuro */
+}
+
+.bloque-hora.cancelada .paciente {
+    color: #b71c1c; /* rojo oscuro */
+}
+
+.menu-item.activo {
+    background: #1e3a5f;
+    border-radius: 5px;
+}
+
+#toastContainer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.toast {
+    background: #333;
+    color: white;
+    padding: 12px 18px;
+    margin-top: 10px;
+    border-radius: 8px;
+    min-width: 200px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.4s ease;
+}
+
+/* visible */
+.toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* tipos */
+.toast.success {
+    background: #4caf50;
+}
+
+.toast.error {
+    background: #f44336;
+}
+
+.seccion {
+    display: none;
+}
+
+.seccion.activa {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+    </style>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e3a5f">
+
+</head>
+
+
+<body>
+
+<div id="loginContainer" style="padding:20px;">
+    <h2>Login</h2>
+
+    <input type="text" id="loginUsuario" placeholder="Usuario"><br><br>
+    <input type="password" id="loginPassword" placeholder="Contraseña"><br><br>
+
+    <button onclick="login()">Ingresar</button>
+</div>
+
+<div class="sidebar">
+    <h2>DentisDian</h2>
+    <div class="menu-item" onclick="mostrarSeccion('dashboard', this)">Dashboard</div>
+    <div class="menu-item" onclick="mostrarSeccion('pacientes', this)">Pacientes</div>
+    <div class="menu-item" onclick="mostrarSeccion('citas', this)">Citas</div>
+    <div class="menu-item">Pagos</div>
+    <div class="menu-item">Reportes</div>
+</div>
+
+<div class="main" id="app" style="display:none;">
+
+    <div class="header">
+        <span>Bienvenido: <span id="usuarioLogueado"></span></span>
+        <button onclick="logout()">Cerrar sesión</button>
+    </div>
+
+    <!-- ================= DASHBOARD ================= -->
+    <div id="dashboardSeccion" class="seccion activa">
+
+        <div class="card">
+            <p>Resumen del día</p>
+        </div>
+
+        <div class="dashboard">
+
+            <div class="card">
+                <h3>Total Pacientes</h3>
+                <p id="totalPacientes">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Citas</h3>
+                <p id="totalCitas">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Citas Hoy</h3>
+                <p id="citasHoy">0</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= CITAS ================= -->
+    <div id="citasSeccion" class="seccion">
+
+        <div class="card">
+
+            <h3>Agenda de hoy</h3>
+
+            <h4>Nueva Cita</h4>
+
+            <select id="paciente"></select>
+            <input type="date" id="fecha"><br><br>
+            <select id="hora"></select><br><br>
+
+            <select id="estado">
+                <option value="Pendiente">Pendiente</option>
+                <option value="Confirmada">Confirmada</option>
+                <option value="Cancelada">Cancelada</option>
+            </select>
+
+            <button onclick="guardarCita()">Guardar Cita</button>
+
+            <hr>
+
+            <h4>Filtrar por estado</h4>
+
+            <button class="btn-filtro" onclick="filtrarEstado('Todos', this)">Todos</button>
+            <button class="btn-filtro" onclick="filtrarEstado('Pendiente', this)">Pendiente</button>
+            <button class="btn-filtro" onclick="filtrarEstado('Confirmada', this)">Confirmada</button>
+            <button class="btn-filtro" onclick="filtrarEstado('Cancelada', this)">Cancelada</button>
+
+            <p>Pendientes: <span id="countPendiente">0</span></p>
+            <p>Confirmadas: <span id="countConfirmada">0</span></p>
+            <p>Canceladas: <span id="countCancelada">0</span></p>
+
+            <h3>Agenda del Día</h3>
+
+            <input type="date" id="fechaAgenda" onchange="cargarAgenda()">
+            <div id="loaderAgenda" style="display:none;">
+                <div class="spinner"></div>
+            </div>
+            <div id="agenda"></div>
+
+            <h4>Lista de Citas</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paciente</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCitas"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- ================= PACIENTES ================= -->
+    <div id="pacientesSeccion" class="seccion">
+
+        <div class="card">
+
+            <h3>Pacientes</h3>
+
+            <input type="text" id="p_nombre" placeholder="Nombre">
+            <input type="text" id="p_telefono" placeholder="Teléfono">
+            <input type="email" id="p_email" placeholder="Email">
+
+            <button onclick="guardarPaciente()">Guardar Paciente</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Email</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaPacientes"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="toastContainer"></div>
+
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js")
+    .then(() => console.log("SW registrado"));
+}
+</script>
+
+</body>
+<script>
+let editandoId = null;
+let usuario = JSON.parse(localStorage.getItem("usuario"));
+
+//Salir
+function logout(){
+    localStorage.removeItem("usuario");
+
+    document.getElementById("app").style.display = "none";
+    document.getElementById("loginContainer").style.display = "block";
+}
+
+//Verificar Sesion
+function verificarSesion(){
+
+    let usuario = JSON.parse(localStorage.getItem("usuario"));
+    console.log("USUARIO:", usuario);
+    console.log("Elemento:", document.getElementById("usuarioLogueado"));
+
+    if(!usuario){
+        document.getElementById("loginContainer").style.display = "block";
+        document.getElementById("app").style.display = "none";
+    } else {
+        document.getElementById("loginContainer").style.display = "none";
+        document.getElementById("app").style.display = "block";
+
+         // 👇 MOSTRAR USUARIO
+        document.getElementById("usuarioLogueado").textContent = usuario.usuario;
+        // 👇 CARGAR DATOS AUTOMÁTICAMENTE
+        cargarAgenda();
+        mostrarSeccion("dashboard");
+    }
+}
+
+//Obtener Usuario
+function obtenerUsuario(){
+    return JSON.parse(localStorage.getItem("usuario"));
+}
+
+//Validar rool Usuario
+function esAdmin(){
+    let user = obtenerUsuario();
+    return user && user.rol === "admin";
+}
+
+
+
+//Guardar Cita
+function guardarCita() {
+
+    let paciente = document.getElementById("paciente").value;
+    let fecha = document.getElementById("fecha").value;
+    let hora = document.getElementById("hora").value;
+    let estado = document.getElementById("estado").value;
+
+    let citas = JSON.parse(localStorage.getItem("citas")) || [];
+
+    let nuevaCita = {
+        id: Date.now(),
+        paciente,
+        fecha,
+        hora,
+        estado
+    };
+
+    citas.push(nuevaCita);
+
+    localStorage.setItem("citas", JSON.stringify(citas));
+
+    alert("Cita guardada");
+
+    cargarAgenda();
+}
+
+//Cargar Cita
+async function cargarCitas(){
+
+    let res = await fetch("http://localhost:3000/citas");
+    let citas = await res.json();
+
+    let usuario = JSON.parse(localStorage.getItem("usuario")); // ✅ IMPORTANTE
+
+    let tabla = document.getElementById("tablaCitas");
+    tabla.innerHTML = "";
+
+    citas.forEach(cita => {
+
+        let fila = document.createElement("tr");
+
+        fila.innerHTML = `
+            <td>${cita.paciente ? cita.paciente.nombre : "Sin paciente"}</td>
+            <td>${cita.fecha}</td>
+            <td>${cita.hora}</td>
+            <td>
+                <button onclick="cargarFormulario(
+                    '${cita._id}', 
+                    '${cita.paciente ? cita.paciente._id : ""}', 
+                    '${cita.fecha}', 
+                    '${cita.hora}'
+                )">Editar</button>
+
+                ${
+                    usuario && usuario.rol === "admin"
+                    ? `<button onclick="eliminarCita('${cita._id}')">🗑️</button>`
+                    : ""
+                }
+            </td>
+        `;
+
+        tabla.appendChild(fila);
+    });
+}
+
+cargarDashboard();
+
+//Cargar Formulario
+function cargarFormulario(id, pacienteId, fecha, hora){
+    document.getElementById("paciente").value = pacienteId;
+    document.getElementById("fecha").value = fecha;
+    document.getElementById("hora").value = hora;
+
+    editandoId = id;
+}
+//Eliminar Cita
+function eliminarCita(id){
+
+    let citas = JSON.parse(localStorage.getItem("citas")) || [];
+
+    citas = citas.filter(c => c.id !== id);
+
+    localStorage.setItem("citas", JSON.stringify(citas));
+
+    cargarAgenda();
+}
+
+//Editar Cita
+async function editarCita(id, nombreActual, fechaActual, horaActual){
+
+    let nombre = prompt("Nuevo nombre:", nombreActual);
+    let fecha = prompt("Nueva fecha:", fechaActual);
+    let hora = prompt("Nueva hora:", horaActual);
+
+    if(nombre && fecha && hora){
+
+        await fetch(`http://localhost:3000/citas/${id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ nombre, fecha, hora })
+        });
+
+        cargarCitas();
+    }
+}
+
+//Guardar Paciente
+async function guardarPaciente(){
+    let nombre = document.getElementById("p_nombre").value;
+    let telefono = document.getElementById("p_telefono").value;
+    let email = document.getElementById("p_email").value;
+
+    if(nombre && telefono && email){
+
+        await fetch("http://localhost:3000/pacientes", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ nombre, telefono, email })
+        });
+
+        document.getElementById("p_nombre").value = "";
+        document.getElementById("p_telefono").value = "";
+        document.getElementById("p_email").value = "";
+
+        cargarPacientes();
+        cargarSelectPacientes();
+    }
+}
+
+//Cargar Paciente
+async function cargarPacientes(){
+    let res = await fetch("http://localhost:3000/pacientes");
+    let pacientes = await res.json();
+
+    let tabla = document.getElementById("tablaPacientes");
+    tabla.innerHTML = "";
+
+    pacientes.forEach(p => {
+        let fila = document.createElement("tr");
+
+        fila.innerHTML = `
+            <td>${p.nombre}</td>
+            <td>${p.telefono}</td>
+            <td>${p.email}</td>
+            <td>
+                <button onclick="eliminarPaciente('${p._id}')">Eliminar</button>
+            </td>
+        `;
+
+        tabla.appendChild(fila);
+    });
+}
+
+//Eliminar Paciente
+async function eliminarPaciente(id){
+    await fetch(`http://localhost:3000/pacientes/${id}`, {
+        method: "DELETE"
+    });
+
+    cargarPacientes();
+}
+
+cargarPacientes();
+
+//Cargar Seleccion Pacientes
+async function cargarSelectPacientes(){
+    let res = await fetch("http://localhost:3000/pacientes");
+    let pacientes = await res.json();
+
+    let select = document.getElementById("paciente");
+    select.innerHTML = "<option value=''>Seleccione paciente</option>";
+
+    pacientes.forEach(p => {
+        let option = document.createElement("option");
+        option.value = p._id;
+        option.textContent = p.nombre;
+        select.appendChild(option);
+    });
+}
+
+cargarSelectPacientes();
+
+async function cargarDashboard(){
+
+    // PACIENTES
+    let resPacientes = await fetch("http://localhost:3000/pacientes");
+    let pacientes = await resPacientes.json();
+
+    document.getElementById("totalPacientes").textContent = pacientes.length;
+
+    // CITAS
+    let resCitas = await fetch("http://localhost:3000/citas");
+    let citas = await resCitas.json();
+
+    document.getElementById("totalCitas").textContent = citas.length;
+
+    // CITAS DE HOY
+    let hoy = new Date().toISOString().split("T")[0];
+
+    let citasHoy = citas.filter(c => c.fecha === hoy);
+
+    document.getElementById("citasHoy").textContent = citasHoy.length;
+}
+
+window.onload = function(){
+
+    let usuarioGuardado = localStorage.getItem("usuario");
+
+if(usuarioGuardado){
+    document.getElementById("loginContainer").style.display = "none";
+    document.getElementById("app").style.display = "block";
+}
+
+    verificarSesion();
+    cargarCitas();    
+    cargarPacientes();
+    cargarSelectPacientes();
+    cargarDashboard();
+    document.getElementById("fechaAgenda").addEventListener("change", cargarAgenda);
+    document.getElementById("fechaAgenda").value = new Date().toISOString().split("T")[0];
+    cargarAgenda();
+    
+}
+
+//Cargar Agenda
+function cargarAgenda() {
+
+    let citas = JSON.parse(localStorage.getItem("citas")) || [];
+
+    let fechaSeleccionada = document.getElementById("fechaAgenda").value;
+
+    let tbody = document.getElementById("tablaCitas");
+    tbody.innerHTML = "";
+
+    let pendientes = 0;
+    let confirmadas = 0;
+    let canceladas = 0;
+
+    citas.forEach(cita => {
+
+        if (!fechaSeleccionada || cita.fecha === fechaSeleccionada) {
+
+            if (cita.estado === "Pendiente") pendientes++;
+            if (cita.estado === "Confirmada") confirmadas++;
+            if (cita.estado === "Cancelada") canceladas++;
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${cita.paciente}</td>
+                    <td>${cita.fecha}</td>
+                    <td>${cita.hora}</td>
+                    <td>
+                        <button onclick="eliminarCita(${cita.id})">Eliminar</button>
+                    </td>
+                </tr>
+            `;
+        }
+    });
+
+    document.getElementById("countPendiente").textContent = pendientes;
+    document.getElementById("countConfirmada").textContent = confirmadas;
+    document.getElementById("countCancelada").textContent = canceladas;
+}
+
+
+//Funcion Filtro Estado
+function filtrarEstado(estado, boton){
+
+    estadoFiltro = estado;
+
+    // Quitar activo a todos
+    document.querySelectorAll(".btn-filtro").forEach(b => {
+        b.classList.remove("activo");
+    });
+
+    // Activar el clickeado
+    boton.classList.add("activo");
+
+    cargarAgenda();
+}
+
+//Cargas Horas Disponibles
+async function cargarHorasDisponibles(){
+
+    console.log("Cargando horas...");
+    
+    
+    let fecha = document.getElementById("fecha").value;
+    console.log("Fecha seleccionada:", fecha);
+
+    let res = await fetch("http://localhost:3000/citas");
+    let citas = await res.json();
+
+    let citasDelDia = citas.filter(c => c.fecha === fecha);
+    console.log("Citas del día:", citasDelDia);
+    
+    let horasOcupadas = [];
+
+citasDelDia.forEach(c => {
+
+    let hora = c.hora.padStart(5, "0");
+
+    // bloquear la hora exacta
+    horasOcupadas.push(hora);
+
+    // calcular siguiente bloque (+30 min)
+    let [h, m] = hora.split(":").map(Number);
+
+    m += 30;
+    if(m >= 60){
+        h += 1;
+        m = 0;
+    }
+
+    let siguiente = 
+        String(h).padStart(2,"0") + ":" + 
+        String(m).padStart(2,"0");
+
+    horasOcupadas.push(siguiente);
+});
+
+    console.log("Horas ocupadas:", horasOcupadas);
+    let selectHora = document.getElementById("hora");
+
+    // Guardar valor actual
+    //let horaActual = selectHora.value;
+
+    // Limpiar opciones
+    selectHora.innerHTML = "<option value=''>Selecciona hora</option>";
+
+    // Horarios base (puedes ajustar)
+    let horas = [
+    "09:00","09:30",
+    "10:00","10:30",
+    "11:00","11:30",
+    "12:00","12:30",
+    "13:00","13:30",
+    "14:00","14:30",
+    "15:00","15:30",
+    "16:00"
+];
+
+let html = "<option value=''>Selecciona hora</option>";
+
+horas.forEach(h => {
+
+    let ocupado = horasOcupadas.some(hora => hora.trim() === h.trim());
+
+    if(ocupado){
+        html += `<option value="${h}" disabled>${h} (Ocupado)</option>`;
+    } else {
+        html += `<option value="${h}">${h}</option>`;
+    }
+
+});
+
+selectHora.innerHTML = html;
+    //selectHora.selectedIndex = 0;
+}
+
+cargarHorasDisponibles();
+
+document.addEventListener("DOMContentLoaded", function(){
+    document.getElementById("fecha").addEventListener("change", cargarHorasDisponibles);
+});
+
+//Sumas Minutos
+function sumar30Minutos(hora){
+
+    let [h, m] = hora.split(":").map(Number);
+
+    m += 60; // 👈 duración de 1 hora
+
+    if(m >= 60){
+        h += Math.floor(m / 60);
+        m = m % 60;
+    }
+
+    return String(h).padStart(2,"0") + ":" + String(m).padStart(2,"0");
+}
+
+//LOGIN
+async function login(){
+
+    let usuario = document.getElementById("loginUsuario").value;
+    let password = document.getElementById("loginPassword").value;
+
+    // Usuarios de prueba (puedes cambiar)
+    const usuarios = [
+        { usuario: "admin", password: "1234", rol: "admin" },
+        { usuario: "user1", password: "1234", rol: "user" }
+    ];
+
+    let encontrado = usuarios.find(u => 
+        u.usuario === usuario && u.password === password
+    );
+
+    if(encontrado){
+
+        localStorage.setItem("usuario", JSON.stringify(encontrado));
+        verificarSesion();
+
+    } else {
+        alert("Usuario o contraseña incorrectos");
+    }
+}
+
+//Crear Usuario Temporal
+async function crearUsuario(){
+
+    let usuario = "admin";
+    let password = "123456";
+    let rol = "admin";
+
+    await fetch("http://localhost:3000/usuarios", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ usuario, password, rol })
+    });
+
+    alert("Usuario creado");
+}
+
+window.onload = function(){
+    verificarSesion();
+}
+
+function mostrarSeccion(seccion, elemento){
+
+    // menú activo
+    document.querySelectorAll(".menu-item")
+        .forEach(el => el.classList.remove("activo"));
+
+    if(elemento){
+        elemento.classList.add("activo");
+    }
+
+    // ocultar todas
+    document.querySelectorAll(".seccion")
+        .forEach(sec => sec.classList.remove("activa"));
+
+    // mostrar una
+    if(seccion === "dashboard"){
+        document.getElementById("dashboardSeccion").classList.add("activa");
+    }
+
+    if(seccion === "pacientes"){
+        document.getElementById("pacientesSeccion").classList.add("activa");
+    }
+
+    if(seccion === "citas"){
+        document.getElementById("citasSeccion").classList.add("activa");
+        cargarAgenda();
+    }
+}
+
+function mostrarToast(mensaje, tipo = "success"){
+
+    let container = document.getElementById("toastContainer");
+
+    let toast = document.createElement("div");
+    toast.className = "toast " + tipo;
+    toast.textContent = mensaje;
+
+    container.appendChild(toast);
+
+    // animar entrada
+    setTimeout(() => {
+        toast.classList.add("show");
+    }, 100);
+
+    // eliminar después
+    setTimeout(() => {
+        toast.classList.remove("show");
+
+        setTimeout(() => {
+            toast.remove();
+        }, 400);
+
+    }, 3000);
+}
+
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+    .then(() => console.log('✅ Service Worker registrado'))
+    .catch(error => console.log('❌ Error SW:', error));
+}
+</script>
+
+<script>
+window.onload = function(){
+    cargarAgenda();
+}
+</script>
+
+</body>
+</html>
